@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            border: 3px solid #000;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #000;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header p {
+            color: #000;
+            font-size: 1em;
+        }
+
+        .selector-group {
+            margin-bottom: 30px;
+        }
+
+        .selector-group label {
+            display: block;
+            color: #000;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        #character {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 2px solid #000;
+            background: #fff;
+            color: #000;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+        }
+
+        #character:focus {
+            outline: 3px solid #000;
+        }
+
+        .character-display {
+            text-align: center;
+            background: #fff;
+            border: 2px solid #000;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        #characterImage {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #000;
+            margin-bottom: 20px;
+            filter: grayscale(100%);
+        }
+
+        .character-info {
+            text-align: center;
+            background: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .character-info.active {
+            display: block;
+        }
+
+        .character-name {
+            color: #000;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .character-description {
+            color: #000;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #000;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            background: #fff;
+            color: #000;
+        }
+
+        .counter {
+            text-align: center;
+            color: #000;
+            font-size: 0.9em;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            #characterImage {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CHARACTER VIEWER</h1>
+            <p>Select and explore characters</p>
+        </div>
+
+        <div class="selector-group">
+            <label for="character">Select a Character:</label>
+            <select id="character" onchange="changeImage()">
+                <option value="garfield">Garfield</option>
+                <option value="odie">Odie</option>
+                <option value="nermal">Nermal</option>
+                <option value="pooky">Pooky</option>
+                <option value="jon">Jon</option>
+            </select>
+        </div>
+
+        <div class="character-display">
+            <img id="characterImage" src="images/garfield.jpg" alt="Character">
+            <div class="character-info active" id="characterInfo">
+                <div class="character-name" id="characterName">Garfield</div>
+                <div class="character-description" id="characterDescription">
+                    The lazy, orange tabby cat who loves lasagna and hates Mondays.
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-prev" onclick="previousCharacter()">PREVIOUS</button>
+            <button class="btn-next" onclick="nextCharacter()">NEXT</button>
+        </div>
+
+        <div class="counter">
+            <span id="counter">1 of 5</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
